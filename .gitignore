@@ -1,0 +1,12 @@
+_build/
+_opam/
+*.cm*
+*.o
+*.a
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/

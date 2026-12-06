@@ -1,0 +1,33 @@
+> Module Housing_subsidy
+
+# Housing Assistance Act (Simplified Demonstration)
+
+## Article 1: General Eligibility
+Any resident household whose annual net income is below 25,000 EUR is entitled to a base housing subsidy of 300 EUR per month.
+
+```catala
+declaration structure Household:
+  data annual_income content money
+  data has_dependent_elderly content boolean
+
+declaration scope HousingSubsidy:
+  input household content Household
+  output monthly_benefit content money
+
+scope HousingSubsidy:
+  label base_rule
+  definition monthly_benefit equals
+    if household.annual_income < $25,000 then $300 else $0
+```
+
+## Article 2: Exception for Caregivers
+Under exception to Article 1, if the household supports a dependent elderly relative, the income ceiling is raised to 32,000 EUR and the base subsidy increases by 100 EUR.
+
+```catala
+scope HousingSubsidy:
+  exception base_rule
+  definition monthly_benefit
+    under condition household.has_dependent_elderly
+    consequence equals
+      if household.annual_income < $32,000 then $400 else $0
+```

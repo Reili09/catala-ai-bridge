@@ -1,0 +1,13 @@
+> Using Housing_subsidy
+
+# Minimal test
+
+```catala
+#[test]
+declaration scope TestMinimal:
+  output ok content boolean
+
+scope TestMinimal:
+  definition ok equals true
+  assertion ok
+```

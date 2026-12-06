@@ -1,0 +1,3 @@
+[project]
+name = "catala-ai-bridge"
+include_dirs = ["law", "tests"]
